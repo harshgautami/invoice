@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramsang | Invoice Generator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-slate-100 min-vh-100">
+    <nav
+      class="navbar navbar-expand-lg bg-white shadow-sm border-bottom border-slate-200"
+    >
+      <div class="container-fluid py-2 px-4">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+          <span
+            class="brand-circle"
+            style="width: 42px; height: 42px; font-size: 1.2rem"
+            >R</span
+          >
+          <div>
+            <span class="fw-semibold text-slate-900">Ramsang</span>
+            <small
+              class="d-block text-uppercase text-slate-500"
+              style="letter-spacing: 0.15em"
+              >Invoice Lab</small
+            >
+          </div>
+        </a>
+        <div class="ms-auto d-flex align-items-center gap-3">
+          <span
+            class="badge rounded-pill text-bg-light text-uppercase"
+            id="activeStaff"
+            >Staff</span
+          >
+          <button id="logoutButton" class="btn btn-outline-secondary btn-sm">
+            Sign out
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container-xl py-5">
+      <div class="mb-5">
+        <h1 class="display-6 fw-semibold text-slate-900 mb-2">
+          Invoice generator dashboard
+        </h1>
+        <p class="lead text-slate-600 mb-0">
+          Build detailed billing sheets with Ramsang curated pricing alongside
+          original tags, inspired by Ikea's thorough receipts.
+        </p>
+      </div>
+
+      <div class="dashboard-surface p-4 p-md-5">
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <section class="mb-4">
+              <div
+                class="d-flex align-items-center justify-content-between mb-3"
+              >
+                <h2 class="section-heading mb-0">Business & client profile</h2>
+                <span class="badge badge-soft rounded-pill px-3 py-2"
+                  >Step 1</span
+                >
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Business name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="businessName"
+                    value="Ramsang Retail Pvt. Ltd."
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Business contact</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="businessContact"
+                    value="support@ramsang.com | +91 98989 12121"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Client name</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="clientName"
+                    placeholder="Walk-in client"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Client contact</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="clientContact"
+                    placeholder="Email or phone"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Invoice number</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="invoiceNumber"
+                    value="RS-INV-1001"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Invoice date</label>
+                  <input type="date" class="form-control" id="invoiceDate" />
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">Due date</label>
+                  <input type="date" class="form-control" id="dueDate" />
+                </div>
+              </div>
+            </section>
+
+            <section class="mb-4">
+              <div
+                class="d-flex align-items-center justify-content-between mb-3"
+              >
+                <h2 class="section-heading mb-0">Item catalogue</h2>
+                <span class="badge badge-soft rounded-pill px-3 py-2"
+                  >Step 2</span
+                >
+              </div>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Search items</label>
+                  <input
+                    type="search"
+                    class="form-control"
+                    id="itemSearch"
+                    placeholder="Type to search 50+ items"
+                  />
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Category</label>
+                  <select class="form-select" id="categoryFilter">
+                    <option value="all" selected>All</option>
+                    <option value="Living">Living</option>
+                    <option value="Bedroom">Bedroom</option>
+                    <option value="Kitchen">Kitchen</option>
+                    <option value="Workspace">Workspace</option>
+                    <option value="Outdoor">Outdoor</option>
+                    <option value="Lighting">Lighting</option>
+                    <option value="Storage">Storage</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label class="form-label">Max Ramsang price</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="priceFilter"
+                    placeholder="No cap"
+                    min="0"
+                  />
+                </div>
+              </div>
+              <div
+                class="table-responsive table-scroll mt-4 border border-slate-200"
+              >
+                <table class="table align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>SKU</th>
+                      <th>Item</th>
+                      <th>Original</th>
+                      <th>Ramsang</th>
+                      <th class="text-center">Add</th>
+                    </tr>
+                  </thead>
+                  <tbody id="catalogBody"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section>
+              <div
+                class="d-flex align-items-center justify-content-between mb-3"
+              >
+                <h2 class="section-heading mb-0">Invoice basket</h2>
+                <span class="badge badge-soft rounded-pill px-3 py-2"
+                  >Step 3</span
+                >
+              </div>
+              <div class="table-responsive border border-slate-200 rounded-3">
+                <table class="table align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Item</th>
+                      <th style="width: 110px">Qty</th>
+                      <th>Ramsang price</th>
+                      <th>Line total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="basketBody">
+                    <tr id="emptyBasketRow">
+                      <td colspan="5" class="text-center text-muted py-4">
+                        No items added yet
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row g-3 mt-3">
+                <div class="col-md-6">
+                  <label class="form-label">Discount (%)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="discount"
+                    min="0"
+                    max="100"
+                    value="0"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">GST (%)</label>
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="tax"
+                    min="0"
+                    max="28"
+                    value="18"
+                  />
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="invoice-card p-4 p-md-5 h-100 d-flex flex-column">
+              <div
+                class="d-flex justify-content-between align-items-center mb-3"
+              >
+                <h2 class="section-heading mb-0">Invoice preview</h2>
+                <span class="badge text-bg-primary">Live</span>
+              </div>
+              <div class="border-bottom pb-3 mb-3">
+                <p class="mb-1 text-muted">Ramsang Retail Pvt. Ltd.</p>
+                <p class="mb-0 small text-muted">
+                  GSTIN: 27AAACR0000A1Z2 | 102 Phoenix Hub, Mumbai
+                </p>
+              </div>
+              <div class="flex-grow-1">
+                <div
+                  class="d-flex justify-content-between small text-muted mb-3"
+                >
+                  <span>Invoice number</span>
+                  <span id="previewInvoiceNumber">RS-INV-1001</span>
+                </div>
+                <div
+                  class="d-flex justify-content-between small text-muted mb-3"
+                >
+                  <span>Billed to</span>
+                  <span id="previewClient">-</span>
+                </div>
+                <div class="table-responsive border border-slate-200 rounded-3">
+                  <table class="table table-sm mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Item</th>
+                        <th class="text-end">Qty</th>
+                        <th class="text-end">Rate</th>
+                        <th class="text-end">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody id="previewBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="mt-3">
+                <div class="d-flex justify-content-between mb-1 text-muted">
+                  <span>Subtotal</span>
+                  <span id="subtotalValue">₹0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-1 text-muted">
+                  <span>Discount</span>
+                  <span id="discountValue">₹0.00</span>
+                </div>
+                <div class="d-flex justify-content-between mb-1 text-muted">
+                  <span>GST</span>
+                  <span id="taxValue">₹0.00</span>
+                </div>
+                <div
+                  class="d-flex justify-content-between align-items-center pt-2 border-top mt-3"
+                >
+                  <span class="fw-semibold text-slate-700">Amount due</span>
+                  <span class="invoice-total" id="totalValue">₹0.00</span>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                  <button id="saveInvoice" class="btn btn-primary btn-lg">
+                    Finalize &amp; review invoice
+                  </button>
+                  <button id="clearInvoice" class="btn btn-outline-secondary">
+                    Clear current session
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+    <script>
+      const DateTime = luxon.DateTime;
+      const today = DateTime.now().toISODate();
+      document.getElementById("invoiceDate").value = today;
+      document.getElementById("dueDate").value = DateTime.now()
+        .plus({ days: 7 })
+        .toISODate();
+
+      const activeStaff = document.getElementById("activeStaff");
+      const staffSession = JSON.parse(
+        sessionStorage.getItem("ramsangStaff") || "{}"
+      );
+      if (!staffSession.staffId) {
+        window.location.href = "index.html";
+      } else {
+        activeStaff.textContent = staffSession.staffId.replace(".", " ");
+      }
+
+      const catalogBody = document.getElementById("catalogBody");
+      const itemSearch = document.getElementById("itemSearch");
+      const categoryFilter = document.getElementById("categoryFilter");
+      const priceFilter = document.getElementById("priceFilter");
+      const basketBody = document.getElementById("basketBody");
+      const emptyBasketRow = document.getElementById("emptyBasketRow");
+      const previewBody = document.getElementById("previewBody");
+      const subtotalValue = document.getElementById("subtotalValue");
+      const discountValue = document.getElementById("discountValue");
+      const taxValue = document.getElementById("taxValue");
+      const totalValue = document.getElementById("totalValue");
+      const previewInvoiceNumber = document.getElementById(
+        "previewInvoiceNumber"
+      );
+      const previewClient = document.getElementById("previewClient");
+      const discountInput = document.getElementById("discount");
+      const taxInput = document.getElementById("tax");
+
+      const staffItems = [];
+
+      const itemCatalog = [
+        {
+          sku: "RS-LIV-001",
+          name: "Brimnes TV Bench",
+          category: "Living",
+          originalPrice: 17999,
+          ramsangPrice: 15499,
+        },
+        {
+          sku: "RS-LIV-002",
+          name: "Kallax Storage Combo",
+          category: "Living",
+          originalPrice: 12500,
+          ramsangPrice: 11350,
+        },
+        {
+          sku: "RS-LIV-003",
+          name: "Färlöv Sofa 3-Seater",
+          category: "Living",
+          originalPrice: 49999,
+          ramsangPrice: 44999,
+        },
+        {
+          sku: "RS-LIV-004",
+          name: "Lack Coffee Table",
+          category: "Living",
+          originalPrice: 2999,
+          ramsangPrice: 2549,
+        },
+        {
+          sku: "RS-LIV-005",
+          name: "Poäng Armchair Birch",
+          category: "Living",
+          originalPrice: 10990,
+          ramsangPrice: 9890,
+        },
+        {
+          sku: "RS-LIV-006",
+          name: "Söderhamn Corner Seat",
+          category: "Living",
+          originalPrice: 22999,
+          ramsangPrice: 20899,
+        },
+        {
+          sku: "RS-LIV-007",
+          name: "Ektorp Footstool",
+          category: "Living",
+          originalPrice: 8990,
+          ramsangPrice: 8290,
+        },
+        {
+          sku: "RS-LIV-008",
+          name: "Billy Bookcase Wide",
+          category: "Living",
+          originalPrice: 5999,
+          ramsangPrice: 5399,
+        },
+        {
+          sku: "RS-LIV-009",
+          name: "Hemnes Glass Door Cabinet",
+          category: "Living",
+          originalPrice: 18999,
+          ramsangPrice: 16999,
+        },
+        {
+          sku: "RS-LIV-010",
+          name: "Stockholm Rug Wool",
+          category: "Living",
+          originalPrice: 25990,
+          ramsangPrice: 23390,
+        },
+        {
+          sku: "RS-BED-011",
+          name: "Malm Bed Frame King",
+          category: "Bedroom",
+          originalPrice: 27990,
+          ramsangPrice: 25190,
+        },
+        {
+          sku: "RS-BED-012",
+          name: "Nordli 8-Drawer Chest",
+          category: "Bedroom",
+          originalPrice: 22990,
+          ramsangPrice: 20790,
+        },
+        {
+          sku: "RS-BED-013",
+          name: "Pax Wardrobe 200cm",
+          category: "Bedroom",
+          originalPrice: 55990,
+          ramsangPrice: 51290,
+        },
+        {
+          sku: "RS-BED-014",
+          name: "Rognan Smart Bed",
+          category: "Bedroom",
+          originalPrice: 69990,
+          ramsangPrice: 65490,
+        },
+        {
+          sku: "RS-BED-015",
+          name: "Slattum Upholstered Bed",
+          category: "Bedroom",
+          originalPrice: 16990,
+          ramsangPrice: 14990,
+        },
+        {
+          sku: "RS-BED-016",
+          name: "Haugsvär Mattress Firm",
+          category: "Bedroom",
+          originalPrice: 21990,
+          ramsangPrice: 19790,
+        },
+        {
+          sku: "RS-BED-017",
+          name: "Songesand Bedside Table",
+          category: "Bedroom",
+          originalPrice: 5990,
+          ramsangPrice: 5290,
+        },
+        {
+          sku: "RS-BED-018",
+          name: "Vuku Wardrobe Set",
+          category: "Bedroom",
+          originalPrice: 4990,
+          ramsangPrice: 4490,
+        },
+        {
+          sku: "RS-BED-019",
+          name: "Skubb Storage Case",
+          category: "Bedroom",
+          originalPrice: 1990,
+          ramsangPrice: 1690,
+        },
+        {
+          sku: "RS-BED-020",
+          name: "Kvittera Quilt Cover Set",
+          category: "Bedroom",
+          originalPrice: 3490,
+          ramsangPrice: 2990,
+        },
+        {
+          sku: "RS-KIT-021",
+          name: "Metod Cabinet Base",
+          category: "Kitchen",
+          originalPrice: 9990,
+          ramsangPrice: 8990,
+        },
+        {
+          sku: "RS-KIT-022",
+          name: "Enhet Kitchen Combo",
+          category: "Kitchen",
+          originalPrice: 34990,
+          ramsangPrice: 31990,
+        },
+        {
+          sku: "RS-KIT-023",
+          name: "Bodarp Front Set",
+          category: "Kitchen",
+          originalPrice: 15990,
+          ramsangPrice: 14490,
+        },
+        {
+          sku: "RS-KIT-024",
+          name: "Kungsfors Rail Kit",
+          category: "Kitchen",
+          originalPrice: 5290,
+          ramsangPrice: 4690,
+        },
+        {
+          sku: "RS-KIT-025",
+          name: "Vardaglig Dinner Set",
+          category: "Kitchen",
+          originalPrice: 2990,
+          ramsangPrice: 2590,
+        },
+        {
+          sku: "RS-KIT-026",
+          name: "Tillreda Portable Induction",
+          category: "Kitchen",
+          originalPrice: 5490,
+          ramsangPrice: 4990,
+        },
+        {
+          sku: "RS-KIT-027",
+          name: "Ridspö Cutting Board Set",
+          category: "Kitchen",
+          originalPrice: 1890,
+          ramsangPrice: 1590,
+        },
+        {
+          sku: "RS-KIT-028",
+          name: "Kavalkad Cookware Pack",
+          category: "Kitchen",
+          originalPrice: 3290,
+          ramsangPrice: 2990,
+        },
+        {
+          sku: "RS-KIT-029",
+          name: "Förtrolig Flatware 24pc",
+          category: "Kitchen",
+          originalPrice: 3990,
+          ramsangPrice: 3490,
+        },
+        {
+          sku: "RS-KIT-030",
+          name: "Mopsig Mixing Bowl Trio",
+          category: "Kitchen",
+          originalPrice: 1590,
+          ramsangPrice: 1390,
+        },
+        {
+          sku: "RS-WRK-031",
+          name: "Bekant Sit-Stand Desk",
+          category: "Workspace",
+          originalPrice: 42990,
+          ramsangPrice: 38890,
+        },
+        {
+          sku: "RS-WRK-032",
+          name: "Markus High Back Chair",
+          category: "Workspace",
+          originalPrice: 17990,
+          ramsangPrice: 16290,
+        },
+        {
+          sku: "RS-WRK-033",
+          name: "Lidkullen Active Chair",
+          category: "Workspace",
+          originalPrice: 14990,
+          ramsangPrice: 13490,
+        },
+        {
+          sku: "RS-WRK-034",
+          name: "Alex Drawer Unit",
+          category: "Workspace",
+          originalPrice: 10990,
+          ramsangPrice: 9890,
+        },
+        {
+          sku: "RS-WRK-035",
+          name: "Skadis Pegboard Kit",
+          category: "Workspace",
+          originalPrice: 3590,
+          ramsangPrice: 3190,
+        },
+        {
+          sku: "RS-WRK-036",
+          name: "Forså Work Lamp",
+          category: "Workspace",
+          originalPrice: 3990,
+          ramsangPrice: 3590,
+        },
+        {
+          sku: "RS-WRK-037",
+          name: "Nordmela Clothes Rack",
+          category: "Workspace",
+          originalPrice: 9990,
+          ramsangPrice: 8990,
+        },
+        {
+          sku: "RS-WRK-038",
+          name: "Höjden Monitor Stand",
+          category: "Workspace",
+          originalPrice: 2990,
+          ramsangPrice: 2590,
+        },
+        {
+          sku: "RS-WRK-039",
+          name: "Gillberga Mesh Chair",
+          category: "Workspace",
+          originalPrice: 12990,
+          ramsangPrice: 11990,
+        },
+        {
+          sku: "RS-WRK-040",
+          name: "Lillasen Desk Bamboo",
+          category: "Workspace",
+          originalPrice: 15990,
+          ramsangPrice: 14290,
+        },
+        {
+          sku: "RS-OUT-041",
+          name: "Applaro Dining Set",
+          category: "Outdoor",
+          originalPrice: 35990,
+          ramsangPrice: 32490,
+        },
+        {
+          sku: "RS-OUT-042",
+          name: "Solvinden LED Lantern",
+          category: "Outdoor",
+          originalPrice: 2990,
+          ramsangPrice: 2690,
+        },
+        {
+          sku: "RS-OUT-043",
+          name: "Tarnö Bistro Set",
+          category: "Outdoor",
+          originalPrice: 5290,
+          ramsangPrice: 4790,
+        },
+        {
+          sku: "RS-OUT-044",
+          name: "Skarpö Armchair",
+          category: "Outdoor",
+          originalPrice: 3490,
+          ramsangPrice: 3090,
+        },
+        {
+          sku: "RS-OUT-045",
+          name: "Duvholmen Seat Pad",
+          category: "Outdoor",
+          originalPrice: 1490,
+          ramsangPrice: 1290,
+        },
+        {
+          sku: "RS-OUT-046",
+          name: "Bastua Sauna Bucket",
+          category: "Outdoor",
+          originalPrice: 2590,
+          ramsangPrice: 2290,
+        },
+        {
+          sku: "RS-OUT-047",
+          name: "Vindö Pergola Kit",
+          category: "Outdoor",
+          originalPrice: 45990,
+          ramsangPrice: 41990,
+        },
+        {
+          sku: "RS-OUT-048",
+          name: "Askholmen Flower Stand",
+          category: "Outdoor",
+          originalPrice: 3290,
+          ramsangPrice: 2890,
+        },
+        {
+          sku: "RS-OUT-049",
+          name: "Froson Seat Cushion",
+          category: "Outdoor",
+          originalPrice: 1990,
+          ramsangPrice: 1690,
+        },
+        {
+          sku: "RS-OUT-050",
+          name: "Seglarö Sunshade",
+          category: "Outdoor",
+          originalPrice: 5590,
+          ramsangPrice: 4990,
+        },
+        {
+          sku: "RS-LGT-051",
+          name: "Ranarp Floor Lamp",
+          category: "Lighting",
+          originalPrice: 6990,
+          ramsangPrice: 6290,
+        },
+        {
+          sku: "RS-LGT-052",
+          name: "Fado Table Lamp",
+          category: "Lighting",
+          originalPrice: 3490,
+          ramsangPrice: 3090,
+        },
+        {
+          sku: "RS-LGT-053",
+          name: "Ledberg Light Strip",
+          category: "Lighting",
+          originalPrice: 2290,
+          ramsangPrice: 1990,
+        },
+        {
+          sku: "RS-LGT-054",
+          name: "Brimslöj Chandelier",
+          category: "Lighting",
+          originalPrice: 15990,
+          ramsangPrice: 14290,
+        },
+        {
+          sku: "RS-LGT-055",
+          name: "Nymåne LED Ceiling",
+          category: "Lighting",
+          originalPrice: 7990,
+          ramsangPrice: 7190,
+        },
+        {
+          sku: "RS-LGT-056",
+          name: "Tertial Work Lamp",
+          category: "Lighting",
+          originalPrice: 1990,
+          ramsangPrice: 1790,
+        },
+        {
+          sku: "RS-LGT-057",
+          name: "Ypperlig Pendant",
+          category: "Lighting",
+          originalPrice: 5990,
+          ramsangPrice: 5390,
+        },
+        {
+          sku: "RS-LGT-058",
+          name: "Hektar Floor Lamp",
+          category: "Lighting",
+          originalPrice: 10990,
+          ramsangPrice: 9990,
+        },
+        {
+          sku: "RS-STR-059",
+          name: "Branas Basket Set",
+          category: "Storage",
+          originalPrice: 2990,
+          ramsangPrice: 2490,
+        },
+        {
+          sku: "RS-STR-060",
+          name: "Kvissle Cable Box",
+          category: "Storage",
+          originalPrice: 1990,
+          ramsangPrice: 1690,
+        },
+        {
+          sku: "RS-STR-061",
+          name: "Trofast Storage Combo",
+          category: "Storage",
+          originalPrice: 8990,
+          ramsangPrice: 8190,
+        },
+        {
+          sku: "RS-STR-062",
+          name: "Platsa Wardrobe Kit",
+          category: "Storage",
+          originalPrice: 32990,
+          ramsangPrice: 29890,
+        },
+        {
+          sku: "RS-STR-063",
+          name: "Variera Shelf Insert",
+          category: "Storage",
+          originalPrice: 1290,
+          ramsangPrice: 1090,
+        },
+        {
+          sku: "RS-STR-064",
+          name: "Fyllen Laundry Bag",
+          category: "Storage",
+          originalPrice: 999,
+          ramsangPrice: 899,
+        },
+        {
+          sku: "RS-STR-065",
+          name: "Kuggis Storage Box",
+          category: "Storage",
+          originalPrice: 1490,
+          ramsangPrice: 1290,
+        },
+      ];
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 2,
+        }).format(value);
+      }
+
+      function renderCatalog() {
+        const searchTerm = itemSearch.value.trim().toLowerCase();
+        const selectedCategory = categoryFilter.value;
+        const cap = Number(priceFilter.value) || Infinity;
+
+        const filtered = itemCatalog.filter((item) => {
+          const matchesSearch =
+            item.name.toLowerCase().includes(searchTerm) ||
+            item.sku.toLowerCase().includes(searchTerm);
+          const matchesCategory =
+            selectedCategory === "all" || item.category === selectedCategory;
+          const matchesPrice = item.ramsangPrice <= cap;
+          return matchesSearch && matchesCategory && matchesPrice;
+        });
+
+        catalogBody.innerHTML = "";
+
+        filtered.forEach((item) => {
+          const current = document.createElement("tr");
+          current.className = "item-skewed";
+          current.innerHTML = `
+            <td class="fw-semibold text-slate-600">${item.sku}</td>
+            <td>
+              <div class="fw-semibold text-slate-800">${item.name}</div>
+              <div class="small text-muted">${item.category}</div>
+            </td>
+            <td>${formatCurrency(item.originalPrice)}</td>
+            <td>${formatCurrency(item.ramsangPrice)}</td>
+            <td class="text-center">
+              <button class="btn btn-sm btn-primary" data-sku="${
+                item.sku
+              }">Add</button>
+            </td>`;
+          catalogBody.appendChild(current);
+        });
+      }
+
+      function refreshTotals() {
+        if (!staffItems.length) {
+          subtotalValue.textContent = formatCurrency(0);
+          discountValue.textContent = formatCurrency(0);
+          taxValue.textContent = formatCurrency(0);
+          totalValue.textContent = formatCurrency(0);
+          previewBody.innerHTML =
+            '<tr><td colspan="4" class="text-center text-muted py-3">No items selected</td></tr>';
+          return;
+        }
+
+        let subtotal = 0;
+        previewBody.innerHTML = "";
+        staffItems.forEach((line) => {
+          subtotal += line.ramsangPrice * line.quantity;
+          const previewRow = document.createElement("tr");
+          previewRow.innerHTML = `
+            <td>${line.name}</td>
+            <td class="text-end">${line.quantity}</td>
+            <td class="text-end">${formatCurrency(line.ramsangPrice)}</td>
+            <td class="text-end">${formatCurrency(
+              line.ramsangPrice * line.quantity
+            )}</td>`;
+          previewBody.appendChild(previewRow);
+        });
+
+        const discount = Math.min(Number(discountInput.value) || 0, 100);
+        const tax = Number(taxInput.value) || 0;
+        const discountAmount = (subtotal * discount) / 100;
+        const taxableAmount = subtotal - discountAmount;
+        const taxAmount = (taxableAmount * tax) / 100;
+        const total = taxableAmount + taxAmount;
+
+        subtotalValue.textContent = formatCurrency(subtotal);
+        discountValue.textContent = formatCurrency(discountAmount);
+        taxValue.textContent = formatCurrency(taxAmount);
+        totalValue.textContent = formatCurrency(total);
+      }
+
+      function renderBasket() {
+        basketBody.innerHTML = "";
+        if (!staffItems.length) {
+          basketBody.appendChild(emptyBasketRow);
+          emptyBasketRow.classList.remove("d-none");
+          refreshTotals();
+          return;
+        }
+        emptyBasketRow.classList.add("d-none");
+
+        staffItems.forEach((line) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>
+              <div class="fw-semibold">${line.name}</div>
+              <div class="small text-muted">${line.sku}</div>
+            </td>
+            <td>
+              <input type="number" min="1" class="form-control form-control-sm" value="${
+                line.quantity
+              }" data-qty="${line.sku}" />
+            </td>
+            <td>${formatCurrency(line.ramsangPrice)}</td>
+            <td>${formatCurrency(line.ramsangPrice * line.quantity)}</td>
+            <td class="text-end">
+              <button class="btn btn-outline-danger btn-sm" data-remove="${
+                line.sku
+              }">Remove</button>
+            </td>`;
+          basketBody.appendChild(row);
+        });
+        refreshTotals();
+      }
+
+      catalogBody.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-sku]");
+        if (!button) return;
+        const sku = button.dataset.sku;
+        const item = itemCatalog.find((entry) => entry.sku === sku);
+        const existing = staffItems.find((entry) => entry.sku === sku);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          staffItems.push({ ...item, quantity: 1 });
+        }
+        renderBasket();
+      });
+
+      basketBody.addEventListener("input", (event) => {
+        const field = event.target;
+        if (!field.matches("input[data-qty]")) return;
+        const sku = field.dataset.qty;
+        const quantity = Math.max(Number(field.value) || 1, 1);
+        const line = staffItems.find((item) => item.sku === sku);
+        if (line) {
+          line.quantity = quantity;
+          renderBasket();
+        }
+      });
+
+      basketBody.addEventListener("click", (event) => {
+        const button = event.target.closest("button[data-remove]");
+        if (!button) return;
+        const sku = button.dataset.remove;
+        const index = staffItems.findIndex((item) => item.sku === sku);
+        if (index >= 0) {
+          staffItems.splice(index, 1);
+          renderBasket();
+        }
+      });
+
+      ["input", "change"].forEach((evt) => {
+        itemSearch.addEventListener(evt, renderCatalog);
+        categoryFilter.addEventListener(evt, renderCatalog);
+        priceFilter.addEventListener(evt, renderCatalog);
+        discountInput.addEventListener(evt, refreshTotals);
+        taxInput.addEventListener(evt, refreshTotals);
+      });
+
+      document
+        .getElementById("businessName")
+        .addEventListener("input", (event) => {
+          document.querySelector(".invoice-card p.mb-1").textContent =
+            event.target.value || "Ramsang Retail Pvt. Ltd.";
+        });
+
+      document
+        .getElementById("invoiceNumber")
+        .addEventListener("input", (event) => {
+          previewInvoiceNumber.textContent =
+            event.target.value || "RS-INV-1001";
+        });
+
+      document
+        .getElementById("clientName")
+        .addEventListener("input", updateClientPreview);
+      document
+        .getElementById("clientContact")
+        .addEventListener("input", updateClientPreview);
+
+      function updateClientPreview() {
+        const name = document.getElementById("clientName").value.trim();
+        const contact = document.getElementById("clientContact").value.trim();
+        previewClient.textContent =
+          name || contact
+            ? `${name || "Valued client"} | ${contact || "Contact pending"}`
+            : "-";
+      }
+
+      document.getElementById("saveInvoice").addEventListener("click", () => {
+        if (!staffItems.length) {
+          alert("Please add at least one item before finalizing the invoice.");
+          return;
+        }
+        const invoicePayload = {
+          businessName: document.getElementById("businessName").value,
+          businessContact: document.getElementById("businessContact").value,
+          clientName: document.getElementById("clientName").value,
+          clientContact: document.getElementById("clientContact").value,
+          invoiceNumber: document.getElementById("invoiceNumber").value,
+          invoiceDate: document.getElementById("invoiceDate").value,
+          dueDate: document.getElementById("dueDate").value,
+          discount: Number(discountInput.value) || 0,
+          tax: Number(taxInput.value) || 0,
+          items: staffItems,
+          totals: {
+            subtotal: subtotalValue.textContent,
+            discount: discountValue.textContent,
+            tax: taxValue.textContent,
+            total: totalValue.textContent,
+          },
+        };
+        localStorage.setItem("ramsangInvoice", JSON.stringify(invoicePayload));
+        window.location.href = "billing.html";
+      });
+
+      document.getElementById("clearInvoice").addEventListener("click", () => {
+        staffItems.length = 0;
+        renderBasket();
+      });
+
+      document.getElementById("logoutButton").addEventListener("click", () => {
+        sessionStorage.removeItem("ramsangStaff");
+        window.location.href = "index.html";
+      });
+
+      renderCatalog();
+      renderBasket();
+    </script>
+  </body>
+</html>

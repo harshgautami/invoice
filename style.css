@@ -1,0 +1,76 @@
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.login-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.brand-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.brand-initial {
+  letter-spacing: 0.1em;
+}
+
+.dashboard-surface {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 20px 45px -20px rgba(15, 23, 42, 0.35);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.table-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+  border-radius: 12px;
+}
+
+.invoice-card {
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.9), #fff);
+}
+
+.badge-soft {
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563eb;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.35);
+}
+
+.section-heading {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.item-skewed {
+  border-left: 4px solid #3b82f6;
+  border-radius: 12px;
+}
+
+.invoice-total {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b;
+}
